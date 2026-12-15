@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.util.pathing.types.Profile;
 import org.firstinspires.ftc.teamcode.util.pathing.types.TrajectoryType;
 import org.firstinspires.ftc.teamcode.util.types.Pose;
 
-public class FollowPathCommand extends CommandBase {
+public class FollowPathCommand extends CommandBase{
     private final PathFollower follower;
     private final OdometrySubsystem odometry;
     private final MecanumDriveSubsystem driveSubsystem;

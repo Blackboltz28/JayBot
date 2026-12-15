@@ -13,15 +13,6 @@ public class LimelightRunCommand extends CommandBase{
 
     @Override
     public void execute(){
-        if(limeSystem.areWeBlue())
-            limeSystem.setPipeline(3);
-        else
-            limeSystem.setPipeline(4);
-
-        limeSystem.setClosestNectar(limeSystem.getResult().getPythonOutput());
-
-        limeSystem.setPipeline(2);
-        limeSystem.setClosestPollen(limeSystem.getResult().getPythonOutput());
-        limeSystem.setPipeline(1);
+        limeSystem.getPythonResult();
     }
 }

@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
@@ -20,14 +21,35 @@ public class WebcamSubsystem extends SubsystemBase
         tagProcessor = AprilTagProcessor.easyCreateWithDefaults();
         vision = VisionPortal.easyCreateWithDefaults(map.get(WebcamName.class, "Webcam 1"), tagProcessor);
     }
-    public AprilTagDetection getCurrentTag()
+
+    public WebcamSubsystem(HardwareMap map, String name)
     {
-        currentTag = tagProcessor.getDetections().get(0);
-        return currentTag;
+        tagProcessor = AprilTagProcessor.easyCreateWithDefaults();
+        vision = VisionPortal.easyCreateWithDefaults(map.get(WebcamName.class, name), tagProcessor);
     }
 
-    public int getCurrentTagID(){
-        return ((AprilTagSingleDetection) currentTag).id;
+    //How we get identify if hive is tilted
+    public String getCurrentTagCluster()
+    {
+        String currentTagCluster = "";
+
+        //If nothing is detected
+        if(tagProcessor.getDetections().isEmpty()){
+            return null;
+        }
+
+        // Step through the list of detections and display info for each one.
+        for (AprilTagDetection detection : tagProcessor.getDetections()) {
+            // Check if the object is an AprilTagClusterDetection
+            if (detection instanceof AprilTagClusterDetection)
+            {
+                AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
+                currentTagCluster = cluster.metadata.name;
+            }
+        }
+
+        return currentTagCluster;
+
     }
 
     public float fps()

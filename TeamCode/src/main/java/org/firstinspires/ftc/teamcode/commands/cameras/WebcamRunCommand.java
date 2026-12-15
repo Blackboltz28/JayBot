@@ -17,6 +17,6 @@ public class WebcamRunCommand extends CommandBase
     @Override
     public void execute()
     {
-        webcamSystem.getCurrentTag();
+        webcamSystem.getCurrentTagCluster();
     }
 }
