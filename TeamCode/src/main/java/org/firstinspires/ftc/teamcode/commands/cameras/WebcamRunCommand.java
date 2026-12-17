@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.commands.cameras;
 
 import com.arcrobotics.ftclib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.subsystems.WebcamSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.cameras.WebcamSubsystem;
 
 public class WebcamRunCommand extends CommandBase
 {

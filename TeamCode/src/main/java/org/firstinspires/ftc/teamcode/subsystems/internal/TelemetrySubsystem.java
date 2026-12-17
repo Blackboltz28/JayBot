@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.util.types.Pose;
 
 public class TelemetrySubsystem {
 
@@ -38,5 +39,25 @@ public class TelemetrySubsystem {
         dashboard.sendTelemetryPacket(packet);
         packet = new TelemetryPacket();
         telemetry.update();
+    }
+
+    public static void displayRobotOnField(Pose robotPose, double SIDE_LENGTH) {
+        double[] xs = {(SIDE_LENGTH * Math.cos(robotPose.heading) - SIDE_LENGTH * Math.sin(robotPose.heading)) + robotPose.x,
+                (-SIDE_LENGTH * Math.cos(robotPose.heading) - SIDE_LENGTH * Math.sin(robotPose.heading)) + robotPose.x,
+                (-SIDE_LENGTH * Math.cos(robotPose.heading) + SIDE_LENGTH * Math.sin(robotPose.heading)) + robotPose.x,
+                (SIDE_LENGTH * Math.cos(robotPose.heading) + SIDE_LENGTH * Math.sin(robotPose.heading)) + robotPose.x,
+                Math.cos(robotPose.heading) * SIDE_LENGTH + robotPose.x};
+
+        // ys refers to multiple ys
+        double[] ys = {(SIDE_LENGTH * Math.sin(robotPose.heading) + SIDE_LENGTH * Math.cos(robotPose.heading)) + robotPose.y,
+                (-SIDE_LENGTH * Math.sin(robotPose.heading) + SIDE_LENGTH * Math.cos(robotPose.heading)) + robotPose.y,
+                (-SIDE_LENGTH * Math.sin(robotPose.heading) - SIDE_LENGTH * Math.cos(robotPose.heading)) + robotPose.y,
+                (SIDE_LENGTH * Math.sin(robotPose.heading) - SIDE_LENGTH * Math.cos(robotPose.heading)) + robotPose.y,
+                Math.sin(robotPose.heading) * SIDE_LENGTH + robotPose.y};
+
+        packet.fieldOverlay().fillPolygon(xs, ys).setFill("blue");
+
+        packet.fieldOverlay().setStroke("white");
+        packet.fieldOverlay().strokeLine(robotPose.x, robotPose.y, xs[4], ys[4]);
     }
 }

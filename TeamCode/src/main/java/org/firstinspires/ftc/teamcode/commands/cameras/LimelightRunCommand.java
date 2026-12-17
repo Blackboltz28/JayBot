@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.commands.cameras;
 
 import com.arcrobotics.ftclib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.subsystems.LimelightSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.cameras.LimelightSubsystem;
 
 public class LimelightRunCommand extends CommandBase{
     private final LimelightSubsystem limeSystem;

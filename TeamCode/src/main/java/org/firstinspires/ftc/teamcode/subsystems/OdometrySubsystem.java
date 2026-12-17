@@ -4,7 +4,6 @@ import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.commands.odometry.UpdateOdometryCommand;
 import org.firstinspires.ftc.teamcode.subsystems.internal.TelemetrySubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.odometry.OpticalFlowSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.odometry.PinpointSubsystem;
@@ -108,5 +107,13 @@ public class OdometrySubsystem extends SubsystemBase {
         TelemetrySubsystem.addLine("*** Fused Position ***");
         TelemetrySubsystem.addData("Position:", otos.getPose());
         TelemetrySubsystem.updateTelemetry();
+    }
+
+    public void display() {
+        TelemetrySubsystem.addLine("*** Fused Position ***");
+        TelemetrySubsystem.displayRobotOnField(position, 18);
+        TelemetrySubsystem.addData("Position:", position);
+        TelemetrySubsystem.addData("Velocity:", velocity);
+        TelemetrySubsystem.addData("Acceleration:", acceleration);
     }
 }

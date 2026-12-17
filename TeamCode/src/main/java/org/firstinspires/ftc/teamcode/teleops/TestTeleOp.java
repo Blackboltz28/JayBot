@@ -1,20 +1,18 @@
 package org.firstinspires.ftc.teamcode.teleops;
 
-import com.acmerobotics.dashboard.config.Config;
 import com.arcrobotics.ftclib.command.CommandScheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotContainer;
-import org.firstinspires.ftc.teamcode.commands.odometry.UpdateOdometryCommand;
 import org.firstinspires.ftc.teamcode.subsystems.FlywheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OdometrySubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.internal.TelemetrySubsystem;
 import org.firstinspires.ftc.teamcode.util.projectilemotion.Launch;
 import org.firstinspires.ftc.teamcode.util.types.Pair;
-@Config
-@TeleOp(name = "TeleOp:Summer Robot")
+
+@TeleOp(name = "TeleOp:TestTeleOp")
 public class TestTeleOp extends OpMode {
     private RobotContainer robot;
     OdometrySubsystem odo;

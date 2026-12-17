@@ -10,9 +10,9 @@ import java.util.function.DoubleSupplier;
 
 public class TransferRunCommand extends CommandBase {
     private final TransferSubsystem transfer;
-    private final BooleanSupplier power;
+    private final DoubleSupplier power;
 
-    public TransferRunCommand(TransferSubsystem transferSubsystem, BooleanSupplier powerSupplier) {
+    public TransferRunCommand(TransferSubsystem transferSubsystem, DoubleSupplier powerSupplier) {
         this.transfer = transferSubsystem;
         this.power = powerSupplier;
 
@@ -21,11 +21,7 @@ public class TransferRunCommand extends CommandBase {
 
     @Override
     public void execute() {
-        if (power.getAsBoolean()) {
-            transfer.setPower(1.0);
-        } else {
-            transfer.setPower(-0.2);
-        }
+       transfer.setPower(power.getAsDouble());
     }
 
     @Override

@@ -1,11 +1,10 @@
 package org.firstinspires.ftc.teamcode.commands.auto;
 
 import com.arcrobotics.ftclib.command.CommandBase;
-import com.arcrobotics.ftclib.trajectory.Trajectory;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OdometrySubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.drive.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.util.control.Feedforward;
 import org.firstinspires.ftc.teamcode.util.control.PID;
 import org.firstinspires.ftc.teamcode.util.pathing.PathFollower;

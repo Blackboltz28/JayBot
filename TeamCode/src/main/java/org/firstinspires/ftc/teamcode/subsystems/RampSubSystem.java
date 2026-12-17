@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+//Mihir's implementation not sure which one is best...
+//wait a second, why DcMotors for something that uses servos... - Jayden I.
 public class RampSubSystem extends SubsystemBase {
     private final DcMotorEx ramp;
 

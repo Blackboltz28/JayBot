@@ -22,34 +22,40 @@ public class HeadingFunction {
         return heading[getIndex(t)];
     }
 
-    public void setConstant(double value) {
+    public HeadingFunction setConstant(double value) {
         for (double t = 0; t < 1; t += t_step) {
             heading[getIndex(t)] = value;
         }
+        return this;
     }
 
-    public void setLinear(double start, double end) {
-        for (double t = 0; t < 1; t += t_step) {
+    public HeadingFunction setLinear(double start, double end) {
+        for (double t = 0; t <= 1; t += t_step) {
             heading[getIndex(t)] = t * (end-start) + start;
         }
+        heading[heading.length - 1] = end;
+        return this;
     }
 
-    public void setTangential(Bezier bezier) {
-        for (double t = 0; t < 1; t += t_step) {
+    public HeadingFunction setTangential(Bezier bezier) {
+        for (double t = 0; t <= 1; t += t_step) {
             heading[getIndex(t)] = bezier.calculateDirection(t);
         }
+        return this;
     }
 
-    public void setCustom(Function<Double, Double> supplier) {
-        for (double t = 0; t < 1; t += t_step) {
+    public HeadingFunction setCustom(Function<Double, Double> supplier) {
+        for (double t = 0; t <= 1; t += t_step) {
             heading[getIndex(t)] = supplier.apply(t);
         }
+        return this;
     }
 
-    private void setCustom(double[] custom) {
-        for (double t = 0; t < 1; t += t_step) {
+    private HeadingFunction setCustom(double[] custom) {
+        for (double t = 0; t <= 1; t += t_step) {
             int index = getIndex(t);
             heading[index] = custom[index];
         }
+        return this;
     }
 }

@@ -14,6 +14,7 @@
 // Include common definitions from above.
 buildscript {
     repositories {
+        google()
         mavenCentral()
         maven {
             url "https://repo.dairy.foundation/releases"
@@ -31,7 +32,11 @@ apply plugin: 'dev.frozenmilk.sinister.sloth.load'
 
 android {
     namespace = 'org.firstinspires.ftc.teamcode'
-
+    buildTypes {
+        customDebugType {
+            debuggable true
+        }
+    }
     packagingOptions {
         jniLibs {
             pickFirsts += ['**/*.so']

@@ -4,6 +4,7 @@ import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.subsystems.gamepad.JoystickSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.internal.TelemetrySubsystem;
 
 public class GamepadSubsystem extends SubsystemBase {
     private Gamepad gamepad;
@@ -13,7 +14,6 @@ public class GamepadSubsystem extends SubsystemBase {
 
     public GamepadSubsystem(Gamepad gamepad) {
         this.gamepad = gamepad;
-
         // Strafe & Turn Joystick Inversion
         leftX.setInverted(true);
         rightX.setInverted(true);
@@ -55,5 +55,15 @@ public class GamepadSubsystem extends SubsystemBase {
 
     public Gamepad getGamepad() {
         return gamepad;
+    }
+
+    public void display() {
+        TelemetrySubsystem.addLine("Gamepad1:");
+        TelemetrySubsystem.addLine("LX=" + round(gamepad.left_stick_x, 2) + " LY=" + round(gamepad.left_stick_y, 2));
+        TelemetrySubsystem.addLine("RX=" + round(gamepad.right_stick_x, 2) + " RY=" + round(gamepad.right_stick_y, 2));
+    }
+
+    private double round(double val, int places) {
+        return Math.round(val * Math.pow(10.0, places)) / Math.pow(10.0, places);
     }
 }

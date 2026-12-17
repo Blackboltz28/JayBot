@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tests;
+package org.firstinspires.ftc.teamcode.tests.hardware;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -10,10 +10,10 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.internal.TelemetrySubsystem;
 import org.firstinspires.ftc.teamcode.util.types.Pose;
 
-@TeleOp(name="Test:IntakeLift")
+@TeleOp(name="Test:TurretTestA")
 @Config
 
-public class TurretTest extends OpMode {
+public class TurretTestA extends OpMode {
     public static double position = 0.0;
     private OdometrySubsystem odo;
     private TurretSubsystem turret;
@@ -21,18 +21,19 @@ public class TurretTest extends OpMode {
     @Override
     public void init(){
         TelemetrySubsystem.init(telemetry);
+
+        turret = new TurretSubsystem((hardwareMap));
         turret.setPositionLocal(0);
         odo = new OdometrySubsystem(hardwareMap);
         odo.setDefaultCommand(new UpdateOdometryCommand(odo));
 
         odo.setPosition(new Pose(0, 0, 0));
-        turret = new TurretSubsystem((hardwareMap));
+
     }
     public void loop(){
         turret.setPositionGlobal(odo,position);
     }
     public void stop(){
-
     }
 
 
